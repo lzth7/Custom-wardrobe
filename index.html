@@ -916,6 +916,11 @@ button:active {
 .contenedor {
     display: none;
 }     
+
+.modo-reto #boton-outfits,
+.modo-reto #bloque-outfits {
+    display: none !important;
+}
      
     </style>
 </head>
@@ -935,8 +940,8 @@ button:active {
                 Jugar
             </button>
 
-            <button onclick="mostrarProximamente()">
-                Modo reto
+            <button onclick="iniciarJuego('reto')">
+    Modo reto
             </button>
 
         </div>
@@ -1241,11 +1246,11 @@ button:active {
 
     </div>
 
-<button class="boton-seccion" onclick="abrirSeccion('outfits')">
+<button id="boton-outfits" class="boton-seccion" onclick="abrirSeccion('outfits')">
     ⎙ Mis outfits
 </button>
 
-    <div class="seccion-ajustes">
+    <div id="bloque-outfits" class="seccion-ajustes">
 
     <div id="seccion-outfits" class="contenido-seccion">
 
@@ -3331,19 +3336,19 @@ function abrirSeccion(seccion) {
     });
    }     
 
-  function iniciarJuego() {
+  function iniciarJuego(modo = "libre") {
 
     document.getElementById("pantalla-inicio").style.display = "none";
 
-    document.querySelector(".contenedor").style.display = "block";
+    const contenedor = document.querySelector(".contenedor");
 
-}
+    contenedor.style.display = "block";
 
-function mostrarProximamente() {
+    contenedor.dataset.modo = modo;
 
-    alert("¡El modo reto estará disponible próximamente! 💜");
+    contenedor.classList.toggle("modo-reto", modo === "reto");
 
-     }   
+ }
         
     </script>
 
