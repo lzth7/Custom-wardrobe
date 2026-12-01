@@ -857,12 +857,90 @@ button:active {
     border: 1px solid #8050A5;
     box-shadow: 0 0 12px rgba(105, 54, 150, 0.45);
 }
+
+#pantalla-inicio {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #dec5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.portada-marco {
+    position: relative;
+    height: 100vh;
+    width: min(100vw, 600px, 35.74vh);
+}
+
+.portada-marco img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.botones-inicio {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.botones-inicio button {
+    padding: 13px;
+    border: 2px solid white;
+    border-radius: 25px;
+    background: #70458c;
+    color: white;
+    font-family: "Lilita One", cursive;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px #70458c55;
+}
+
+.botones-inicio button:hover {
+    background: #d945a5;
+}
+
+.contenedor {
+    display: none;
+}     
      
     </style>
 </head>
 
 <body>
 
+<div id="pantalla-inicio">
+
+    <div class="portada-marco">
+
+        <img src="portada-mi-personaje.jpg"
+             alt="Portada Mi personaje">
+
+        <div class="botones-inicio">
+
+            <button onclick="iniciarJuego()">
+                Jugar
+            </button>
+
+            <button onclick="mostrarProximamente()">
+                Modo reto
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+ 
     <main class="contenedor">
 
     <div class="decoraciones-fondo" aria-hidden="true">
@@ -3246,6 +3324,20 @@ function abrirSeccion(seccion) {
         }
     });
    }     
+
+  function iniciarJuego() {
+
+    document.getElementById("pantalla-inicio").style.display = "none";
+
+    document.querySelector(".contenedor").style.display = "block";
+
+}
+
+function mostrarProximamente() {
+
+    alert("¡El modo reto estará disponible próximamente! 💜");
+
+     }   
         
     </script>
 
