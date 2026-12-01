@@ -921,6 +921,10 @@ button:active {
 .modo-reto #bloque-outfits {
     display: none !important;
 }
+
+.modo-reto #boton-aleatorio {
+    display: none !important;
+}     
      
     </style>
 </head>
@@ -1458,8 +1462,8 @@ button:active {
 
           <div class="botones-flotantes">
 
-    <button class="boton-flotante" onclick="aleatorio()" title="Outfit aleatorio">
-        🎲
+    <button id="boton-aleatorio" class="boton-flotante" onclick="aleatorio()" title="Outfit aleatorio">
+    🎲
     </button>
 
     <button class="boton-flotante" onclick="mostrarMenuCapas()" title="Ajustes">
