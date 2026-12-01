@@ -871,8 +871,10 @@ button:active {
 
 .portada-marco {
     position: relative;
+    width: 100vw;
+    max-width: none;
     height: 100vh;
-    width: min(100vw, 600px, 35.74vh);
+    height: 100dvh;
 }
 
 .portada-marco img {
@@ -903,6 +905,7 @@ button:active {
     font-size: 20px;
     cursor: pointer;
     box-shadow: 0 4px 10px #70458c55;
+    max-width: 460px;
 }
 
 .botones-inicio button:hover {
